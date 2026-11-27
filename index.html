@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CryptoBox</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>CryptoBox</h1>
+<p class="sub">Chiffre, déchiffre et casse César, substitution et transposition. Tout se passe dans ton navigateur.</p>
+
+<section id="outil">
+<div class="card">
+<div class="row">
+<div><label for="algo">Algorithme</label><select id="algo"><option value="caesar">César</option><option value="substitution">Substitution</option><option value="transposition">Transposition</option></select></div>
+<div><label for="action">Action</label><select id="action"><option value="chiffrer">Chiffrer</option><option value="dechiffrer">Déchiffrer</option><option value="brute" id="optBrute">Force brute (25 clés)</option></select></div>
+</div>
+<div class="row" style="margin-top:12px">
+<div style="flex:3 1 260px"><label for="texte">Message (A–Z, sans espaces ni accents)</label><input id="texte" placeholder="ex : BONJOUR" autocomplete="off" spellcheck="false"></div>
+<div id="cleBox" style="flex:2 1 200px"><label for="cle" id="cleLbl">Clé (nombre)</label><input id="cle" placeholder="ex : 3" autocomplete="off" spellcheck="false"></div>
+</div>
+<button class="go" id="run">Calculer</button>
+<div id="res"></div>
+</div>
+<div class="card">
+<strong>Auto-tests</strong> <span class="small">les exemples du sujet</span>
+<div class="tests" id="tests"></div>
+</div>
+</section>
+
+</main>
+
+
+<script src="crypto.js"></script>
+<script src="tests.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
