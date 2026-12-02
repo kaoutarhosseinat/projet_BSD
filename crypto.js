@@ -1,4 +1,4 @@
-// Algorithmes : César, substitution, transposition (aucune bibliothèque)
+
 const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const clean = s => s.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Z]/g,"");
 
@@ -41,4 +41,52 @@ function transDec(t,key){
     for(let r=0;r<h;r++) grid[r*L+j] = t[p++];
   }
   return grid.join("");
+}
+
+// ---- Vigenère
+
+const normalizeText = s => s.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const lettersOnly = s => [...normalizeText(s)].filter(c => A.includes(c));
+
+function vigenere(text, key, sign){          
+  key = checkWord(normalizeText(key).trim());
+  let i = 0;
+  return [...normalizeText(text)].map(c => {
+    if(!A.includes(c)) return c;            
+    const shift = A.indexOf(key[i % key.length]); i++;
+    return A[(((A.indexOf(c) + sign*shift) % 26) + 26) % 26];
+  }).join("");
+}
+const vigEnc = (t,k) => vigenere(t,k,+1);
+const vigDec = (t,k) => vigenere(t,k,-1);
+
+// ---- Casseur de Vigenère 
+
+function crackVigenere(text, L){
+  const s = lettersOnly(text);
+  if(!Number.isInteger(L) || L < 1) throw new Error("La longueur de la clé doit être un entier supérieur ou égal à 1.");
+  if(s.length < L) throw new Error("Le texte est trop court pour cette longueur de clé.");
+  let key = "";
+  for(let j=0; j<L; j++){
+    const count = Array(26).fill(0);
+    for(let i=j; i<s.length; i+=L) count[A.indexOf(s[i])]++;
+    let best = 0;
+    for(let c=1; c<26; c++) if(count[c] > count[best]) best = c;
+    key += A[(best - A.indexOf("E") + 26) % 26];
+  }
+  return key;
+}
+
+const FR_ORDER = "ESAITNRULODCMPVQFBGHJXYZKW";
+const frScore = t => { const s = lettersOnly(t); return s.reduce((a,c)=>a+26-FR_ORDER.indexOf(c),0) / Math.max(1,s.length); };
+
+function crackUnknownLength(text){
+  const rows = [];
+  for(let L=2; L<=10; L++){
+    const key = crackVigenere(text, L), plain = vigDec(text, key);
+    rows.push({L, key, plain, score: frScore(plain)});
+  }
+  const max = Math.max(...rows.map(r=>r.score));
+  const best = rows.find(r => r.score >= max - 0.5); 
+  return {rows, best};
 }

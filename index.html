@@ -15,19 +15,17 @@
 <section id="outil">
 <div class="card">
 <div class="row">
-<div><label for="algo">Algorithme</label><select id="algo"><option value="caesar">César</option><option value="substitution">Substitution</option><option value="transposition">Transposition</option></select></div>
-<div><label for="action">Action</label><select id="action"><option value="chiffrer">Chiffrer</option><option value="dechiffrer">Déchiffrer</option><option value="brute" id="optBrute">Force brute (25 clés)</option></select></div>
+<div><label for="algo">Algorithme</label><select id="algo"><option value="caesar">César</option><option value="substitution">Substitution</option><option value="transposition">Transposition</option>
+<option value="vigenere">Vigenère</option></select></div>
+<div><label for="action">Action</label><select id="action"></select></div>
 </div>
 <div class="row" style="margin-top:12px">
-<div style="flex:3 1 260px"><label for="texte">Message (A–Z, sans espaces ni accents)</label><input id="texte" placeholder="ex : BONJOUR" autocomplete="off" spellcheck="false"></div>
+<div style="flex:3 1 260px"><label for="texte" id="texteLbl">Message (A–Z, sans espaces ni accents)</label><textarea id="texte" placeholder="ex : BONJOUR" autocomplete="off" spellcheck="false"></textarea></div>
 <div id="cleBox" style="flex:2 1 200px"><label for="cle" id="cleLbl">Clé (nombre)</label><input id="cle" placeholder="ex : 3" autocomplete="off" spellcheck="false"></div>
 </div>
+<div id="lenBox" hidden style="margin-top:12px"><label for="len">Longueur de la clé</label><input id="len" placeholder="ex : 5" autocomplete="off"></div>
 <button class="go" id="run">Calculer</button>
 <div id="res"></div>
-</div>
-<div class="card">
-<strong>Auto-tests</strong> <span class="small">les exemples du sujet</span>
-<div class="tests" id="tests"></div>
 </div>
 </section>
 
@@ -35,7 +33,6 @@
 
 
 <script src="crypto.js"></script>
-<script src="tests.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
