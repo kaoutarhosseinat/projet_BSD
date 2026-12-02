@@ -57,6 +57,7 @@ Pour retirer plusieurs couches de chiffrement, il faut utiliser **Déchiffrer** 
 | `crypto.js` | Algorithmes (César, substitution, transposition, Vigenère et casseur) |
 | `app.js` | Interface et gestion des boutons |
 
-## Auteurs
+
+
 
 Binôme 28 : HOSSEINAT Kaoutar, BEGGAH Khadidja.
